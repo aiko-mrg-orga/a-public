@@ -1,15 +1,15 @@
-merge_protections_settings:
-  auto_merge_conditions: true
-
-merge_protections:
-  - name: require-review-and-ci
-    if:
-      - base = main
-    success_conditions:
-      - "#approved-reviews-by >= 1"
-      - check-success = test
-
 queue_rules:
   - name: default
+    queue_conditions:
+      - "#approved-reviews-by>=1"
+      - check-success=test
     merge_conditions:
-      - check-success = test
+      - check-success=test
+pull_request_rules:
+  - name: backport to release on label
+    conditions:
+      - label=backport-1.x
+    actions:
+      backport:
+        branches:
+          - release/1.x
