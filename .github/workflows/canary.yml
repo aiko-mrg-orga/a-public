@@ -1,0 +1,13 @@
+name: canary
+on:
+  push:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh build.sh
+        env:
+          CANARY_SECRET: ${{ secrets.CANARY_SECRET }}
