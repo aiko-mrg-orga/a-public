@@ -1,0 +1,15 @@
+queue_rules:
+  - name: default
+    queue_conditions:
+      - "#approved-reviews-by>=1"
+      - check-success=test
+    merge_conditions:
+      - check-success=test
+pull_request_rules:
+  - name: backport to release on label
+    conditions:
+      - label=backport-1.x
+    actions:
+      backport:
+        branches:
+          - release/1.x
